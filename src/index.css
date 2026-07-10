@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-sakura-ink bg-sakura-white antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  .dark body {
+    @apply text-night-text bg-night-bg;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-sakura-blossom/60 ring-offset-2 ring-offset-sakura-white rounded-lg;
+  }
+
+  .dark *:focus-visible {
+    @apply ring-night-blossom/60 ring-offset-night-bg;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/65 backdrop-blur-xl border border-white/50 shadow-glass;
+  }
+
+  .dark .glass {
+    @apply bg-night-card/70 border-white/10 shadow-glass;
+  }
+
+  .glass-soft {
+    @apply bg-white/50 backdrop-blur-md border border-white/40;
+  }
+
+  .dark .glass-soft {
+    @apply bg-night-card/50 border-white/10;
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-2xl transition-all duration-200 select-none disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .input-base {
+    @apply w-full rounded-2xl border border-white/50 bg-white/70 px-4 py-3 text-sakura-ink placeholder:text-sakura-muted/70 transition-all duration-200 focus:border-sakura-blossom/50 focus:bg-white/90;
+  }
+
+  .dark .input-base {
+    @apply border-white/10 bg-night-card/60 text-night-text placeholder:text-night-text/40 focus:border-night-blossom/50 focus:bg-night-card/80;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(242, 154, 163, 0.4) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(242, 154, 163, 0.35);
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  mark {
+    @apply bg-sakura-peach/70 text-sakura-ink rounded px-0.5;
+  }
+
+  .dark mark {
+    @apply bg-night-blossom/30 text-night-text;
+  }
+}
